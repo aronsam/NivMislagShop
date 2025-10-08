@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TikTok Shop — Affiliate Sample Store</title>
+  <meta name="description" content="Sample affiliate storefront for TikTok Shop — demo items and sample affiliate links." />
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#fff; --accent:#25f; --muted:#6b7280;
+      --radius:12px; --gap:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,#0ea5e9, #7c3aed);color:#fff;padding:28px 20px}
+    .wrap{max-width:1100px;margin:0 auto}
+    header h1{margin:0;font-size:20px}
+    header p{margin:6px 0 0;opacity:.95}
+
+    .controls{display:flex;gap:12px;align-items:center;margin:18px 0}
+    .search{flex:1}
+    .search input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);font-size:15px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--gap)}
+
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(12,16,28,0.06);overflow:hidden;display:flex;flex-direction:column}
+    .card .media{width:100%;height:170px;background:#eee;display:flex;align-items:center;justify-content:center}
+    .card .media img{max-width:100%;max-height:100%;object-fit:cover}
+    .card .body{padding:14px;flex:1;display:flex;flex-direction:column}
+    .title{font-weight:600;margin:0 0 6px;font-size:15px}
+    .desc{color:var(--muted);font-size:13px;margin-bottom:10px}
+    .price{font-weight:700;font-size:18px;margin-top:auto}
+    .meta{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .btn{display:inline-block;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600}
+    .buy{background:linear-gradient(90deg,#ff375f,#ff7a18);color:#fff}
+    .view{border:1px solid rgba(0,0,0,0.08);background:transparent;color:#111}
+
+    footer{padding:20px;text-align:center;color:var(--muted)}
+
+    /* responsive tweaks */
+    @media (max-width:520px){header h1{font-size:18px}.card .media{height:140px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>NivMislagShop</h1>
+      <p>Sample store with example affiliate links. Replace <code>YOUR_AFF_ID</code> with your real affiliate id and product links with the ones provided by TikTok.</p>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding:22px">
+    <div class="controls">
+      <div class="search"><input id="q" placeholder="Search products... (try: earbuds, ring light, fitness)" oninput="filterProducts()" /></div>
+      <select id="sort" onchange="renderGrid()" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+      </select>
+    </div>
+
+    <section id="grid" class="grid" aria-live="polite">
+      <!-- products inserted by JS -->
+    </section>
+
+    <footer style="margin-top:20px">
+      <small>Note: This is a demo. Use your actual TikTok Shop affiliate links and images before publishing.</small>
+    </footer>
+  </main>
+
+  <script>
+    // Sample product data — replace IDs, images, and affiliate links with real ones from your TikTok Shop affiliate dashboard.
+    const AFF_ID = 'YOUR_AFF_ID';
+    const products = [
+      {
+        id: 'p-101',
+        title: 'Wireless Bluetooth Earbuds (True Wireless)',
+        desc: 'Comfort fit, 24hr battery, with charging case.',
+        price: 799.00,
+        currency: 'PHP',
+        img: 'https://images.unsplash.com/photo-1580894908361-1b9aa93264f9?auto=format&fit=crop&w=800&q=60',
+        tiktokProductId: '1001'
+      },
+      {
+        id: 'p-102',
+        title: 'LED Ring Light 10" with Phone Holder',
+        desc: 'Adjustable brightness & color temperature — perfect for creators.',
+        price: 1299.00,
+        currency: 'PHP',
+        img: 'https://images.unsplash.com/photo-1545235617-9465f9f58b60?auto=format&fit=crop&w=800&q=60',
+        tiktokProductId: '1002'
+      },
+      {
+        id: 'p-103',
+        title: 'Adjustable Phone Stand (Foldable)',
+        desc: 'Portable phone stand for filming and livestreams.',
+        price: 249.00,
+        currency: 'PHP',
+        img: 'https://images.unsplash.com/photo-1592194996306-7e8a2a3f5f7d?auto=format&fit=crop&w=800&q=60',
+        tiktokProductId: '1003'
+      },
+      {
+        id: 'p-104',
+        title: 'Fitness Smart Band (Heart Rate + Sleep)',
+        desc: 'Track steps, workouts and notifications.',
+        price: 1599.00,
+        currency: 'PHP',
+        img: 'https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=800&q=60',
+        tiktokProductId: '1004'
+      },
+      {
+        id: 'p-105',
+        title: 'Makeup Brush Set — 12 pcs',
+        desc: 'Soft synthetic bristles, travel pouch included.',
+        price: 399.00,
+        currency: 'PHP',
+        img: 'https://images.unsplash.com/photo-1535545840046-ef0e7b4c4b5d?auto=format&fit=crop&w=800&q=60',
+        tiktokProductId: '1005'
+      }
+    ];
+
+    // Build tiktok affiliate link (sample structure). Replace base url with the real redirect/affiliate link you get from TikTok.
+    function tiktokAffiliateUrl(product){
+      // Example: https://www.tiktok.com/shop/product/{productId}?aff_id=YOUR_AFF_ID&utm_source=affiliate_demo
+      return `https://www.tiktok.com/shop/product/${product.tiktokProductId}?aff_id=${AFF_ID}&utm_source=affiliate_demo`;
+    }
+
+    const gridEl = document.getElementById('grid');
+    let filtered = [...products];
+
+    function money(n){
+      return n.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+
+    function renderGrid(){
+      const sort = document.getElementById('sort').value;
+      let items = [...filtered];
+      if(sort==='price-asc') items.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') items.sort((a,b)=>b.price-a.price);
+
+      gridEl.innerHTML = items.map(p=>`
+        <article class="card" data-id="${p.id}">
+          <div class="media"><img src="${p.img}" alt="${escapeHtml(p.title)}"></div>
+          <div class="body">
+            <h3 class="title">${escapeHtml(p.title)}</h3>
+            <div class="desc">${escapeHtml(p.desc)}</div>
+            <div class="meta">
+              <div class="price">${p.currency} ${money(p.price)}</div>
+              <div style="margin-left:auto;display:flex;gap:8px">
+                <a class="btn view" href="#" onclick="openDetails('${p.id}');return false;">View</a>
+                <a class="btn buy" href="${tiktokAffiliateUrl(p)}" target="_blank" rel="noopener noreferrer">Buy on TikTok Shop</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      if(items.length===0){
+        gridEl.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--muted)">No products found.</div>'
+      }
+    }
+
+    function escapeHtml(s){
+      return s.replace(/[&<>\"]/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m]});
+    }
+
+    function openDetails(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      alert(`${p.title}\n\n${p.desc}\n\nPrice: ${p.currency} ${money(p.price)}\n\nThis is a demo. Click 'Buy on TikTok Shop' to open the affiliate link.`);
+    }
+
+    function filterProducts(){
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      if(!q){ filtered = [...products]; renderGrid(); return; }
+      filtered = products.filter(p => (p.title + ' ' + p.desc).toLowerCase().includes(q));
+      renderGrid();
+    }
+
+    // initial render
+    renderGrid();
+  </script>
+</body>
+</html>
